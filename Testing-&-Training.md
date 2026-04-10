@@ -4,6 +4,8 @@
 * [Kaggle RMHD](https://www.kaggle.com/datasets/entenam/reddit-mental-health-dataset): More severe, part of depressed set. (600)
 * [Kaggle Sentiment Analysis](https://www.kaggle.com/datasets/guelmaniloubna/sentiments-analysis): 0 = sad and 4 = anxiety removed then filtered for high confidence. (~7,000)
 
+Change training/testing ratio: Change line with (seed=##) to **30** for 30% testing, 70% training or to **42** for 10% testing, 90% training.
+
 ## EmoDepressed 8-bit
 To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wiki/Testing-&-Training#results).
 
@@ -11,34 +13,37 @@ To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wi
 * Creating a dataset using an 8-bit string to represent 8 different emotions associated with depression.
 * Example: 01011011 (More info in [DepressionEmo](https://github.com/abuBakarSiddiqurRahman/DepressionEmo))
 * Tends to preform lower than the Binary Analysis.
+* Testing: [emoDep_test_runner_csv.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/testing_scripts/emodep_tests/emoDep_test_runner_csv.py)
+* Training: [tune_driver_emoDepres.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/tune_driver_emoDepres.py)
 
 ## Binary Analysis
 To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wiki/Testing-&-Training#results).
 
-* All datasets used from above.
+* All datasets used from above [binary_testset_1](https://drive.google.com/drive/folders/14WLNcH8QXe88YXwzlBgfwGxp3vRAWtC7?usp=sharing).
 * Creating a dataset to represent a depressed or not depressed set of text.
 * Represented as 0 = depressed and 1 = not depressed.
 * Trained LLama-8B model tends out preform most other models.
+* Testing: [emoDep_test_runner_csv.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/testing_scripts/emodep_tests/emoDep_test_runner_csv.py)
+* Training: [tune_driver.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/tune_driver.py)
 
-### Training Process
-Code found at [tune_driver_emoDepres.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/tune_driver_emoDepres.py) in model_tuning.
+## Training Process
+Code found in model_tuning.
 
-* Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
-* Change line 295 (seed=##) to **30** for 30% testing, 70% training or to **42** for 10% testing, 90% training.
 * Requires spesific hardware for training. (tf32, bf16)
 * Runs the training and saves it in 'llama3_depress_{timestamp}/final_model' format.
 * Then provides inference before and after training to visualized the difference via function run_inference.
 
-### Testing Process
-Code found at [emoDep_test_runner_csv.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/testing_scripts/emodep_tests/emoDep_test_runner_csv.py) in model_tuning/testing_scripts.
+## Testing Process
+Code found at in model_tuning/testing_scripts.
 
 * Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
-* Change line 67 (seed=##) to **30** for 30% testing, 70% training or to **42** for 10% testing, 90% training.
-* Commeneted out at line 82, this is for longer essay testing.
+* The commeneted out section in the training files are for longer essay testing.
+* Returns F1 score, Accuracy, Precision, Recall.
+* For EmoDepressed 8-bit training, it will return for all F1 scores for each emotion. 
 
 
 ## Results
-Contains testing metrics for tuned and un-tuned models. 
+Contains testing metrics for tuned and un-tuned models in a google spreadsheet and ouput files
 
 ### Spreadsheet
 Including:
