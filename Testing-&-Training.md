@@ -23,14 +23,18 @@ To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wi
 ### Training Process
 Code found at [tune_driver_emoDepres.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/tune_driver_emoDepres.py) in model_tuning.
 
-* Process
+* Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
+* Change line 295 (seed=##) to **30** for 30% testing, 70% training or to **42** for 10% testing, 90% training.
+* Requires spesific hardware for training. (tf32, bf16)
+* Runs the training and saves it in 'llama3_depress_{timestamp}/final_model' format.
+* Then provides inference before and after training to visualized the difference via function run_inference.
 
 ### Testing Process
 Code found at [emoDep_test_runner_csv.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/testing_scripts/emodep_tests/emoDep_test_runner_csv.py) in model_tuning/testing_scripts.
 
 * Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
 * Change line 67 (seed=##) to **30** for 30% testing, 70% training or to **42** for 10% testing, 90% training.
-* Commeneted out at line 82, this is for longer essay testing
+* Commeneted out at line 82, this is for longer essay testing.
 
 
 ## Results
