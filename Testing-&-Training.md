@@ -1,5 +1,5 @@
 # Depression Analysis for Testing & Training:
-## Data (seed 30 for 30% and seed 42 for 10%)
+## Data
 * [DepressionEmo](https://github.com/abuBakarSiddiqurRahman/DepressionEmo): All depressed values for evaluation. (6,037)
 * [Kaggle RMHD](https://www.kaggle.com/datasets/entenam/reddit-mental-health-dataset): More severe, part of depressed set. (600)
 * [Kaggle Sentiment Analysis](https://www.kaggle.com/datasets/guelmaniloubna/sentiments-analysis): 0 = sad and 4 = anxiety removed then filtered for high confidence. (~7,000)
