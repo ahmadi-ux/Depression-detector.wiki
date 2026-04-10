@@ -1,13 +1,37 @@
 # Depression Analysis for Testing & Training:
 ## Data (seed 30 for 30% and seed 42 for 10%)
 * [DepressionEmo](https://github.com/abuBakarSiddiqurRahman/DepressionEmo): All depressed values for evaluation. (6,037)
-* [Kaggle RMHD](https://www.kaggle.com/datasets/entenam/reddit-mental-health-dataset): More severe, part of depressed set (600)
-* [Kaggle Sentiment Analysis](https://www.kaggle.com/datasets/guelmaniloubna/sentiments-analysis): 0 = sad and 4 = anxiety removed then filtered for high confidence (~7,000)
+* [Kaggle RMHD](https://www.kaggle.com/datasets/entenam/reddit-mental-health-dataset): More severe, part of depressed set. (600)
+* [Kaggle Sentiment Analysis](https://www.kaggle.com/datasets/guelmaniloubna/sentiments-analysis): 0 = sad and 4 = anxiety removed then filtered for high confidence. (~7,000)
 
 ## EmoDepressed 8-bit
+To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wiki/Testing-&-Training#results).
+
+* DepressionEmo and Kaggle Sentiment Analysis datasets.
+* Creating a dataset using an 8-bit string to represent 8 different emotions associated with depression.
+* Example: 01011011 (More info in [DepressionEmo](https://github.com/abuBakarSiddiqurRahman/DepressionEmo))
+* Tends to preform lower than the Binary Analysis.
 
 ## Binary Analysis
-To view results click [here](Results)
+To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wiki/Testing-&-Training#results).
+
+* All datasets used from above.
+* Creating a dataset to represent a depressed or not depressed set of text.
+* Represented as 0 = depressed and 1 = not depressed.
+* Trained LLama-8B model tends out preform most other models.
+
+### Training Process
+Code found at [tune_driver_emoDepres.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/tune_driver_emoDepres.py) in model_tuning.
+
+* Process
+
+### Testing Process
+Code found at [emoDep_test_runner_csv.py](https://github.com/ahmadi-ux/Depression-detector/blob/main/model_tuning/testing_scripts/emodep_tests/emoDep_test_runner_csv.py) in model_tuning/testing_scripts.
+
+* Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
+* Change line 67 (seed=##) to **30** for 30% testing, 70% training or to **42** for 10% testing, 90% training.
+* Commeneted out at line 82, this is for longer essay testing
+
 
 ## Results
 Contains testing metrics for tuned and un-tuned models. 
