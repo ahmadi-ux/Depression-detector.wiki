@@ -29,7 +29,7 @@ To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wi
 ## Training Process
 Code found in model_tuning.
 
-* Requires specific hardware for training. (tf32, bf16)
+* Trained with GVSU HPC(High Preformance Computer) using Quandro RTX8000 or Nvidia H100 NVL
 * Runs the training and saves it in 'llama3_depress_{timestamp}/final_model' format.
 * Then provides inference before and after training to visualized the difference via function run_inference.
 * Weights: [Tuned_Model_Folders](https://drive.google.com/drive/folders/1DEEPA-WUnra1EaXnI5cxHnKPN4C1HCk3?usp=drive_link).
