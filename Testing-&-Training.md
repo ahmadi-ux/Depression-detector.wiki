@@ -1,4 +1,4 @@
-# Depression Analysis for Testing & Training:
+# Depression Testing & Training:
 ## Data
 * [DepressionEmo](https://github.com/abuBakarSiddiqurRahman/DepressionEmo): All depressed values for evaluation. (6,037)
 * [Kaggle RMHD](https://www.kaggle.com/datasets/entenam/reddit-mental-health-dataset): More severe, part of depressed set. (600)
@@ -29,7 +29,7 @@ To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wi
 ## Training Process
 Code found in model_tuning.
 
-* Requires spesific hardware for training. (tf32, bf16)
+* Requires specific hardware for training. (tf32, bf16)
 * Runs the training and saves it in 'llama3_depress_{timestamp}/final_model' format.
 * Then provides inference before and after training to visualized the difference via function run_inference.
 * Weights: [Tuned_Model_Folders](https://drive.google.com/drive/folders/1DEEPA-WUnra1EaXnI5cxHnKPN4C1HCk3?usp=drive_link).
@@ -38,13 +38,13 @@ Code found in model_tuning.
 Code found at in model_tuning/testing_scripts.
 
 * Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
-* The commeneted out section in the training files are for longer essay testing.
+* The commented out section in the training files are for longer essay testing.
 * Returns F1 score, Accuracy, Precision, Recall.
 * For EmoDepressed 8-bit training, it will return for all F1 scores for each emotion. 
 
 
 ## Results
-Contains testing metrics for tuned and un-tuned models in a google spreadsheet and ouput files
+Contains testing metrics for tuned and un-tuned models in a google spreadsheet and output files.
 
 ### Spreadsheet
 Including:
