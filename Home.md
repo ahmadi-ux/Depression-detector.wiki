@@ -11,7 +11,7 @@ Set up guide to run the web-page locally on your computer.
 * Cloned and naviagted to repo on local machine
 
 ## Frontend:
-Navigate to backend:
+Navigate to frontend:
 ```bash
 cd vite-project
 ```
