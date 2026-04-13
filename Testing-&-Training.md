@@ -28,7 +28,7 @@ To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wi
 
 ## Training Process
 Code found in model_tuning.
-*Methodology: QLoRA-style supervised fine-tuning on Llama 3.1 8B.
+Methodology: QLoRA-style supervised fine-tuning on Llama 3.1 8B.
 
 * Model is loaded in 8-bit, then trained with LoRA adapters (parameter-efficient, not full-weight tuning).
 * Training uses prompt-response causal LM with prompt tokens masked from loss.
@@ -45,10 +45,13 @@ Evaluation is done before and after training.
 
 
 ## Loading Trained Model
-
+Code found in model_tuning/model_tuning_results
+* convert_to_gguf.py - merges and converts the model with model weights into the .gguf format.
+* ollama_model_files/ - files to load the created .gguf files into Ollama as a new model for use.
+* see README in this file for more details.
 
 ## Testing Process
-Code found at in model_tuning/testing_scripts.
+Code found in model_tuning/testing_scripts.
 
 * Combines DepressionEmo (emotions associated with depression) and Kaggle Sentiment Analysis (not associated with depression).
 * The commented out section in the training files are for longer essay testing.
