@@ -10,6 +10,12 @@ Set up guide to run the web-page locally on your computer.
 * Network: Stable internet connection (for API calls)
 * Cloned and naviagted to repo on local machine
 
+## Cloning:
+```bash
+git clone https://github.com/ahmadi-ux/Depression-detector.git
+cd Depression-detector
+```
+
 ## Frontend:
 Navigate to frontend:
 ```bash
@@ -30,7 +36,7 @@ npm run dev
 ## Backend
 Navigate to backend:
 ```bash
-cd backend
+cd ../backend
 ```
 Create environment:
 ```bash
@@ -42,6 +48,7 @@ source .venv/bin/activate # Mac or Linux
 ```
 Install dependencies:
 ```bash
+cd ../../ # Go to Depression-detector
 pip install -r requirements.txt
 
 # Create environment file for API keys
@@ -52,6 +59,7 @@ cd backend/Common
 # OPENAI_API_KEY=your_key_here
 
 # Test backend import
+cd ../../ # Go to Depression-detector
 python -c "from backend.unified_engine import run_llm_job; print('✓ Backend loaded')"
 ```
 Start the backend, server runs on http://localhost:5000:
