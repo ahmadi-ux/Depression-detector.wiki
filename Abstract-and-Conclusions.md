@@ -7,3 +7,7 @@ Our preliminary conclusion is that this task is feasible and that accuracy can b
 There is a strong correlation, as would be expected, between the success of larger parameter LLMs and the detection of more complex emotions.
 
 It should be noted, however, that the available data varied in quality with regard to the task of detecting depression signs in essay-length and essay-style text. While our results show that we can greatly improve detection on samples similar to our training set, other synthetic essay data yielded lackluster results. In theory, the proper accrual of relevant, high-quality essay-style data should lead to similar results in that use case; As we have seen in test sets more closely resembling the tuning corpus.
+
+# Suggested Next Steps
+* Build a robust labeled dataset of essay style depressed and non-depressed text.
+* Tune larger weighted LLM models than 8B for more improved "out of the box" reasoning.
