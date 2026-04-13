@@ -15,14 +15,14 @@ Navigate to frontend:
 ```bash
 cd vite-project
 ```
+Install frontend dependencies:
 ```bash
-# Install frontend dependencies
 npm install
 
 # Verify frontend setup
 npm run lint
 ```
-Start the frontend at http://localhost:5173
+Start the frontend at http://localhost:5173:
 ```bash
 npm run dev
 ```
@@ -32,7 +32,15 @@ Navigate to backend:
 ```bash
 cd backend
 ```
-Install dependencies and create environment
+Create environment:
+```bash
+python -m venv .venv
+
+.venv\Scripts\activate # Windows (Command Prompt)
+.\.venv\Scripts\Activate.ps1 # Windows (Powershell)
+source .venv/bin/activate # Mac or Linux
+```
+Install dependencies:
 ```bash
 pip install -r requirements.txt
 
@@ -46,11 +54,10 @@ cd backend/Common
 # Test backend import
 python -c "from backend.unified_engine import run_llm_job; print('✓ Backend loaded')"
 ```
-Navigate to api and start the backend at port 5000
+Start the backend, server runs on http://localhost:5000:
 ```bash
 cd api
 python app.py
-# Server runs on http://localhost:5000
 ```
 
 # How-to-use:
