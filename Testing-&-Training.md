@@ -28,11 +28,21 @@ To view results click [here](https://github.com/ahmadi-ux/Depression-detector/wi
 
 ## Training Process
 Code found in model_tuning.
+*Methodology: QLoRA-style supervised fine-tuning on Llama 3.1 8B.
 
-* Trained with GVSU HPC(High Preformance Computer) using Quandro RTX8000 or Nvidia H100 NVL
-* Runs the training and saves it in 'llama3_depress_{timestamp}/final_model' format.
-* Then provides inference before and after training to visualized the difference via function run_inference.
-* Weights: [Tuned_Model_Folders](https://drive.google.com/drive/folders/1DEEPA-WUnra1EaXnI5cxHnKPN4C1HCk3?usp=drive_link).
+* Model is loaded in 8-bit, then trained with LoRA adapters (parameter-efficient, not full-weight tuning).
+* Training uses prompt-response causal LM with prompt tokens masked from loss.
+* Two seperate tuned models:
+One for Binary output: depressed vs not-depressed.
+One for Multi-label output: 8-bit emotion code.
+* Data is cleaned, unified, merged, and split programically using the split % and seed values to ensure reproducibility.
+* Optimization uses gradient accumulation + checkpointing, AdamW fused, and hardware-aware mixed precision.
+Evaluation is done before and after training.
+* Final artifact is a LoRA adapter, optionally merged into the base model for deployment.
+* Trained with GVSU HPC(High Performance Computer) using Quandro RTX8000 or Nvidia H100 NVL
+* Trained Weights: [Tuned_Model_Folders](https://drive.google.com/drive/folders/1DEEPA-WUnra1EaXnI5cxHnKPN4C1HCk3?usp=drive_link).
+
+
 
 ## Loading Trained Model
 
