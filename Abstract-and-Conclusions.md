@@ -1,5 +1,5 @@
 ### Abstract/Conclusions
-The purpose of this project is to work towards and show the feasibility of using LLMs to detect signs of depression in student essays. This is accomplished by fine-tuning the established LLM Llama 3.1 8B on a corpus of available depression-related text data.
+The purpose of this project is to work towards and show the feasibility of using LLMs to detect signs of depression in student essays. This is accomplished by fine-tuning, via LoRA, the established LLM Llama 3.1 8B on a corpus of available depression-related text data.
 
 The presumed advantage of using LLMs (deep learning) over keyword search and traditional NLP methods, is that we can tap into a potentially more complete understanding of the complexity of human depression and emotion.
 
