@@ -5,7 +5,7 @@ The presumed advantage of using LLMs (deep learning) over keyword search and tra
 
 Our preliminary conclusion is that this task is feasible and that accuracy can be improved with the incorporation of meaningful data for the use case. The binary detection was greatly improved across the board on all trainings, and emotions that were completely undetected prior to training were able to begin to be learned (see Forgetfulness metric in 8-bit Emo Results).
 
-There is a strong correlation, as would be expected, between the success of larger parameter LLMs and the detection of more complex emotions as compared to smaller parameter models.
+There is a strong showing, as would be expected, of the success of larger parameter LLMs and the detection of more complex emotions as compared to smaller parameter models.
 
 It should be noted, however, that the available data varied in quality with regard to the task of detecting depression signs in essay-length and essay-style text. While our results show that we can greatly improve detection on samples similar to our training set, other synthetic essay data yielded lackluster results. In theory, the proper accrual of relevant, high-quality essay-style data should lead to similar results in that use case; As we have seen in test sets more closely resembling the tuning corpus.
 
