@@ -67,5 +67,3 @@ Start the backend, server runs on http://localhost:5000:
 cd api
 python app.py
 ```
-
-# How-to-use:
